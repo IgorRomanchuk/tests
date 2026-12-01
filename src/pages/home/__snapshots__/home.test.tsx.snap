@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`App Component > getByText check 1`] = `
+<h2>
+  Hello World
+</h2>
+`;
