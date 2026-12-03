@@ -2,7 +2,7 @@ import { Button } from "./index";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta<typeof Button> = {
-  title: "shared/ui/button",
+  title: "ui/button",
   component: Button,
   tags: ["autodocs"],
 };

@@ -1,0 +1,149 @@
+/* =========================================================
+   Обёртка
+   ========================================================= */
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.input-wrapper:focus-within {
+    border-color: #3b82f6;
+}
+
+/* =========================================================
+   Темы (appearance)
+   ========================================================= */
+.input-wrapper.white {
+    background-color: #ffffff;
+}
+
+.input-wrapper.gray {
+    background-color: #f3f4f6;
+    border-color: transparent;
+}
+
+.input-wrapper.gray:focus-within {
+    background-color: #ffffff;
+    border-color: #3b82f6;
+}
+
+/* Неактивное состояние */
+.input-wrapper:has(input:disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.input-wrapper input:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Иконка слева
+   ========================================================= */
+.input-icon {
+    display: flex;
+    align-items: center;
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   Контейнер поля и плавающего плейсхолдера
+   ========================================================= */
+.input-field {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0; /* важно для flex: не даёт полю раздуваться */
+}
+
+.input-field input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #111827;
+    padding: 0;
+    line-height: 1.4;
+}
+
+.input-field input::placeholder {
+    color: #9ca3af;
+}
+
+/* =========================================================
+   Плавающий плейсхолдер
+   ========================================================= */
+.input-field label {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #6b7280;
+    pointer-events: none;
+    transition: top 0.15s ease, font-size 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+/* Резервируем место сверху, чтобы текст не наезжал на label */
+.input-field:has(label) input {
+    padding-top: 14px;
+}
+
+/* Поднимаем label при фокусе или когда поле заполнено */
+.input-field input:focus + label,
+.input-field input:not(:placeholder-shown) + label {
+    top: 0;
+    transform: translateY(0);
+    font-size: 11px;
+    color: #3b82f6;
+}
+
+/* Когда поле disabled — label не подсвечиваем синим */
+.input-wrapper:has(input:disabled) .input-field label {
+    color: #9ca3af;
+}
+
+/* =========================================================
+   Кнопки очистки и пароля
+   ========================================================= */
+.input-wrapper button {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #6b7280;
+    flex-shrink: 0;
+    line-height: 1;
+    transition: color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 4px;
+}
+
+.input-wrapper button:hover {
+    color: #111827;
+}
+
+.input-wrapper button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 1px;
+}
+
+.input-wrapper button:disabled {
+    cursor: not-allowed;
+    color: #d1d5db;
+}
